@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dt477o1pu2vd3"]
+
+[ext_resource type="Script" uid="uid://cx5iy55fpmv6r" path="res://camera_controller.gd" id="1_didys"]
+[ext_resource type="Script" uid="uid://uxxat166awn5" path="res://OrbitariumManager.gd" id="6_opiqa"]
+
+[node name="Orbitarium" type="Node2D"]
+
+[node name="CameraController" type="Node2D" parent="."]
+script = ExtResource("1_didys")
+min_zoom = 0.02
+max_zoom = 100.0
+
+[node name="Camera2D" type="Camera2D" parent="CameraController"]
+
+[node name="OrbitariumManager" type="Node" parent="."]
+script = ExtResource("6_opiqa")

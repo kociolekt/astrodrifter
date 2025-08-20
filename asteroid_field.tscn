@@ -1,0 +1,211 @@
+[gd_scene load_steps=22 format=3 uid="uid://vy68a6hlf6d0"]
+
+[ext_resource type="Script" uid="uid://bll7hve4455gf" path="res://AsteroidField.gd" id="1_2qbtn"]
+[ext_resource type="Script" uid="uid://bidsd2ya5nqon" path="res://Camera.gd" id="1_gum0a"]
+[ext_resource type="Texture2D" uid="uid://dikubr4rquh3l" path="res://asteroids/asteroid1.png" id="2_2qbtn"]
+[ext_resource type="Texture2D" uid="uid://yfcnhaymqd84" path="res://stars/star2.png" id="2_jp1fe"]
+[ext_resource type="Texture2D" uid="uid://bentu6r6xpnw0" path="res://asteroids/asteroid2.png" id="3_io7un"]
+[ext_resource type="Texture2D" uid="uid://i5803i4wa8fi" path="res://stars/star3.png" id="4_bx343"]
+[ext_resource type="Script" uid="uid://dtdllijq2dkfe" path="res://Stars.gd" id="4_jp1fe"]
+[ext_resource type="Texture2D" uid="uid://h6vb2xhdbrbj" path="res://asteroids/asteroid3.png" id="4_q1tet"]
+[ext_resource type="Texture2D" uid="uid://cto1ogjj31vpj" path="res://stars/star4.png" id="5_2qbtn"]
+[ext_resource type="Texture2D" uid="uid://b1ox0na51d71c" path="res://asteroids/asteroid4.png" id="5_q1tet"]
+[ext_resource type="Texture2D" uid="uid://d2g04e2m2a1ii" path="res://stars/star1.png" id="5_rmoc7"]
+[ext_resource type="Texture2D" uid="uid://cjx2r22f7wolg" path="res://stars/star5.png" id="6_rdq05"]
+[ext_resource type="Texture2D" uid="uid://syro4ix6smwr" path="res://asteroids/asteroid5.png" id="7_hm7ek"]
+[ext_resource type="Script" uid="uid://cft765vugse2" path="res://planet_background.gd" id="7_l60s1"]
+[ext_resource type="Texture2D" uid="uid://4y53ho13gxim" path="res://asteroids/asteroid6.png" id="8_l60s1"]
+[ext_resource type="Script" uid="uid://cpfsn0x3o2jaq" path="res://planet_ring_background.gd" id="8_nlm6q"]
+[ext_resource type="PackedScene" uid="uid://dmkyfi1hsugag" path="res://player_ship.tscn" id="16_hm7ek"]
+[ext_resource type="Script" uid="uid://grbuck5mpnfa" path="res://interactive_objects_spawner.gd" id="17_hm7ek"]
+[ext_resource type="PackedScene" uid="uid://bvikfpcd27pmc" path="res://game_ui.tscn" id="18_215jx"]
+[ext_resource type="Texture2D" uid="uid://bm2dysmmihc41" path="res://dust_gradient.tres" id="20_215jx"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_hm7ek"]
+vertices = PackedVector2Array(1709.11, -813.023, 1728.87, 820.023, -1630.95, 826.969, -1624.04, -820.969)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-1634, -831, 1719, -823, 1739, 830, -1641, 837)])
+
+[node name="AsteroidField" type="Node2D"]
+self_modulate = Color(0.0745098, 0.0901961, 0.176471, 1)
+
+[node name="Stars1" type="Node2D" parent="."]
+script = ExtResource("4_jp1fe")
+star_texture = ExtResource("5_rmoc7")
+num_stars = 40
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.01
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="Stars1"]
+
+[node name="Stars2" type="Node2D" parent="."]
+script = ExtResource("4_jp1fe")
+star_texture = ExtResource("2_jp1fe")
+num_stars = 40
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.01
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="Stars2"]
+
+[node name="Stars3" type="Node2D" parent="."]
+script = ExtResource("4_jp1fe")
+star_texture = ExtResource("4_bx343")
+num_stars = 40
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.01
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="Stars3"]
+
+[node name="Stars4" type="Node2D" parent="."]
+script = ExtResource("4_jp1fe")
+star_texture = ExtResource("5_2qbtn")
+num_stars = 40
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.01
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="Stars4"]
+
+[node name="Stars5" type="Node2D" parent="."]
+script = ExtResource("4_jp1fe")
+star_texture = ExtResource("6_rdq05")
+num_stars = 40
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.01
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="Stars5"]
+
+[node name="PlanetBackground" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.02, 0.02)
+scroll_offset = Vector2(250, 450)
+
+[node name="PlanetRing" type="Node2D" parent="PlanetBackground"]
+scale = Vector2(6, 0.05)
+script = ExtResource("8_nlm6q")
+
+[node name="Planet" type="Node2D" parent="PlanetBackground"]
+script = ExtResource("7_l60s1")
+light_dir = Vector3(-1, -1, 0.5)
+
+[node name="AsteroidsBackground1" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("2_2qbtn")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.7
+size = Vector2(50, 50)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsBackground1"]
+
+[node name="AsteroidsBackground2" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("3_io7un")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.6
+size = Vector2(40, 40)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsBackground2"]
+
+[node name="AsteroidsBackground3" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("4_q1tet")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.5
+size = Vector2(30, 30)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsBackground3"]
+
+[node name="AsteroidsBackground4" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("5_q1tet")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.4
+size = Vector2(30, 30)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsBackground4"]
+
+[node name="AsteroidsBackground5" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("7_hm7ek")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.3
+size = Vector2(20, 20)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsBackground5"]
+
+[node name="AsteroidsBackground6" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("8_l60s1")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = 0.2
+size = Vector2(30, 30)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsBackground6"]
+
+[node name="GameCamera" type="Camera2D" parent="." node_paths=PackedStringArray("ship")]
+limit_left = -1024
+limit_top = -1024
+limit_right = 1024
+limit_bottom = 1024
+position_smoothing_enabled = true
+script = ExtResource("1_gum0a")
+ship = NodePath("../PlayerShip")
+
+[node name="UI" parent="." instance=ExtResource("18_215jx")]
+
+[node name="PlayerShip" parent="." instance=ExtResource("16_hm7ek")]
+position = Vector2(1, 0)
+
+[node name="InteractiveObjectsSpawner" type="Node2D" parent="."]
+script = ExtResource("17_hm7ek")
+
+[node name="AsteroidsForeground7" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("8_l60s1")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = -1.2
+size = Vector2(20, 20)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsForeground7"]
+
+[node name="AsteroidsForeground8" type="Node2D" parent="."]
+position = Vector2(-1024, -1024)
+script = ExtResource("1_2qbtn")
+star_texture = ExtResource("8_l60s1")
+num_stars = 10
+field_size = Vector2(2048, 2048)
+parallax_factor = -1.3
+size = Vector2(30, 30)
+rotation_speed = 0.5
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="AsteroidsForeground8"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_hm7ek")
+
+[node name="Dust" type="TextureRect" parent="."]
+offset_left = -5584.0
+offset_top = -1422.0
+offset_right = 5494.0
+offset_bottom = 1614.0
+mouse_filter = 2
+texture = ExtResource("20_215jx")

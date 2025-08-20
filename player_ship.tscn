@@ -1,0 +1,177 @@
+[gd_scene load_steps=6 format=3 uid="uid://dmkyfi1hsugag"]
+
+[ext_resource type="Script" uid="uid://bustyak84w20e" path="res://PlayerShip.gd" id="1_7vdj4"]
+[ext_resource type="Texture2D" uid="uid://e42e62eoq8f0" path="res://starship/starshp.png" id="2_m3v2r"]
+[ext_resource type="PackedScene" uid="uid://crc760nce5tj3" path="res://engine/engine.tscn" id="3_gk68h"]
+[ext_resource type="PackedScene" uid="uid://bovseqho6gwi8" path="res://light/light.tscn" id="4_m3v2r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vdj4"]
+size = Vector2(37.5, 33)
+
+[node name="PlayerShip" type="RigidBody2D"]
+mass = 6.31
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_7vdj4")
+
+[node name="ShipSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_m3v2r")
+
+[node name="ShipShape" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-4, -53, 32, -33, 68, -31, 87, -15, 136, 4, 137, 34, 96, 42, 67, 61, 21, 60, 18, 68, -20, 66, -32, 58, -48, 63, -60, 60, -72, 51, -138, 28, -137, 13, -63, -22)
+
+[node name="EngineBottomRight" parent="." instance=ExtResource("3_gk68h")]
+position = Vector2(56, 63)
+
+[node name="EngineBottomLeft" parent="." instance=ExtResource("3_gk68h")]
+position = Vector2(-57, 63)
+
+[node name="EngineTopRight" parent="." instance=ExtResource("3_gk68h")]
+position = Vector2(58, -34)
+rotation = 3.14159
+
+[node name="EngineTopLeft" parent="." instance=ExtResource("3_gk68h")]
+position = Vector2(-59, -26)
+rotation = 3.14159
+
+[node name="EngineRight" parent="." instance=ExtResource("3_gk68h")]
+position = Vector2(137, 19)
+rotation = 4.71239
+
+[node name="EngineLeft" parent="." instance=ExtResource("3_gk68h")]
+position = Vector2(-137, 19)
+rotation = 1.5708
+
+[node name="DroneSpawner" type="Area2D" parent="."]
+position = Vector2(-1, 83)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DroneSpawner"]
+shape = SubResource("RectangleShape2D_7vdj4")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+radius = 157.75
+vertices = PackedVector2Array(5, -60, 154, -5, 151, 41, 64, 78, 20, 67, -23, 66, -64, 73, -146, 35, -144, 1, -22, -63)
+avoidance_layers = 2
+
+[node name="Light" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-4, -56)
+scale = Vector2(0.342355, 0.217407)
+tint_color = Color(1, 0, 0, 1)
+sharpness = 150.0
+
+[node name="Light2" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(72, -31)
+scale = Vector2(0.117207, 0.047266)
+tint_color = Color(1, 0, 0, 1)
+blink_period = 2.6
+sharpness = 150.0
+
+[node name="LandingLightLeft1" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-18, 70)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.183333, 1)
+blink_period = 2.6
+sharpness = 150.0
+
+[node name="LandingLightLeft2" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-18, 75)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 0.3
+sharpness = 150.0
+
+[node name="LandingLightLeft3" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-18, 80)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 0.6
+sharpness = 150.0
+
+[node name="LandingLightLeft4" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-18, 85)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 0.9
+sharpness = 150.0
+
+[node name="LandingLightLeft5" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-18, 90)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 1.2
+sharpness = 150.0
+
+[node name="LandingLightLeft6" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(-18, 95)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 1.5
+sharpness = 150.0
+
+[node name="LandingLightLeft7" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(16, 70)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.183333, 1)
+blink_period = 2.6
+sharpness = 150.0
+
+[node name="LandingLightLeft8" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(16, 75)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 0.3
+sharpness = 150.0
+
+[node name="LandingLightLeft9" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(16, 80)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 0.6
+sharpness = 150.0
+
+[node name="LandingLightLeft10" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(16, 85)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 0.9
+sharpness = 150.0
+
+[node name="LandingLightLeft11" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(16, 90)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 1.2
+sharpness = 150.0
+
+[node name="LandingLightLeft12" parent="." instance=ExtResource("4_m3v2r")]
+position = Vector2(16, 95)
+scale = Vector2(0.1, 0.1)
+blink_size = Vector2(2, 2)
+tint_color = Color(0, 1, 0.184314, 1)
+blink_period = 2.6
+blink_offset = 1.5
+sharpness = 150.0

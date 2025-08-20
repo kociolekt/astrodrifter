@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cayrppdksuu14"]
+
+[ext_resource type="Script" uid="uid://8ctbwsjm0852" path="res://orbit.gd" id="1_bxqu7"]
+[ext_resource type="Texture2D" uid="uid://8rtt4q3onn6g" path="res://target_star_indicator.png" id="2_ihurt"]
+
+[node name="Orbit" type="Line2D"]
+script = ExtResource("1_bxqu7")
+
+[node name="BodyIndicator" type="Sprite2D" parent="."]
+scale = Vector2(0.0664062, 0.0664062)
+texture = ExtResource("2_ihurt")

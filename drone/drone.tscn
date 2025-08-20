@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://dss7l1sawuj6c"]
+
+[ext_resource type="Script" uid="uid://dnbjvc150gchq" path="res://drone.gd" id="1_p11in"]
+[ext_resource type="Texture2D" uid="uid://bsrpvu66ily3t" path="res://drone/drone.png" id="2_8j0xo"]
+[ext_resource type="PackedScene" uid="uid://crc760nce5tj3" path="res://engine/engine.tscn" id="3_8j0xo"]
+[ext_resource type="PackedScene" uid="uid://bovseqho6gwi8" path="res://light/light.tscn" id="4_71cuv"]
+[ext_resource type="Texture2D" uid="uid://btqkrrgvxpkue" path="res://asteroids/asteroid-small6.png" id="5_mobqq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puw62"]
+size = Vector2(33, 14)
+
+[node name="Drone" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 2
+gravity_scale = 0.0
+can_sleep = false
+script = ExtResource("1_p11in")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.5, 0)
+shape = SubResource("RectangleShape2D_puw62")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.90735e-06, 2.38419e-07)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("2_8j0xo")
+
+[node name="Drill" type="RayCast2D" parent="."]
+target_position = Vector2(28, 0)
+collision_mask = 3
+
+[node name="StateTimer" type="Timer" parent="."]
+
+[node name="DrillingCooldown" type="Timer" parent="."]
+
+[node name="EngineMain" parent="." instance=ExtResource("3_8j0xo")]
+position = Vector2(-19, 0)
+rotation = 1.57079
+scale = Vector2(0.395546, 0.590029)
+
+[node name="EngineRight" parent="." instance=ExtResource("3_8j0xo")]
+position = Vector2(-15, 7)
+scale = Vector2(0.287419, 0.287419)
+
+[node name="EngineLeft" parent="." instance=ExtResource("3_8j0xo")]
+position = Vector2(-15, -7)
+rotation = 3.14159
+scale = Vector2(0.351018, 0.351018)
+
+[node name="Light" parent="." instance=ExtResource("4_71cuv")]
+position = Vector2(3, 0)
+tint_color = Color(0.00806777, 0.725007, 7.70092e-07, 1)
+blink_period = 1.0
+
+[node name="AsteroidFragments" type="CPUParticles2D" parent="."]
+position = Vector2(20, 0)
+emitting = false
+amount = 15
+texture = ExtResource("5_mobqq")
+one_shot = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 100.0
+angular_velocity_min = -5.0
+angular_velocity_max = 5.0
+linear_accel_min = -18.18
+linear_accel_max = -8.08
+damping_min = 1.01
+damping_max = 12.121
+scale_amount_min = 0.1
+scale_amount_max = 0.6

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cn5tac6tvc25g"]
+
+[ext_resource type="Script" uid="uid://i0w5v7ykxunf" path="res://celestial_body.gd" id="1_pbhp0"]
+[ext_resource type="Texture2D" uid="uid://b4loq651aw1fx" path="res://earth.png" id="2_57uvq"]
+
+[node name="CelestialBody" type="Node2D"]
+script = ExtResource("1_pbhp0")
+body_name = "Venus"
+diameter = 12104.0
+semi_major_axis = 0.723
+semi_minor_axis = 0.723
+orbit_period = 0.615
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_57uvq")

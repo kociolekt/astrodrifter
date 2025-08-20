@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bclbnbcknjrfw"]
+
+[ext_resource type="Script" uid="uid://e8msbudy5ost" path="res://Asteroid.gd" id="1_p0ukn"]
+[ext_resource type="Texture2D" uid="uid://dikubr4rquh3l" path="res://asteroids/asteroid1.png" id="2_gm5ib"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l60s1"]
+radius = 17.1172
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nlm6q"]
+radius = 15.0333
+
+[node name="Asteroid" type="RigidBody2D"]
+gravity_scale = 0.0
+can_sleep = false
+max_contacts_reported = 5
+script = ExtResource("1_p0ukn")
+
+[node name="AsteroidSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_gm5ib")
+
+[node name="AsteroidShapePart1" type="CollisionShape2D" parent="."]
+position = Vector2(-5, -2)
+shape = SubResource("CircleShape2D_l60s1")
+
+[node name="AsteroidShapePart2" type="CollisionShape2D" parent="."]
+position = Vector2(2, 8)
+shape = SubResource("CircleShape2D_nlm6q")

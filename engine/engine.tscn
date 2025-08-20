@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3 uid="uid://crc760nce5tj3"]
+
+[ext_resource type="Script" uid="uid://di57cms284x6p" path="res://engine/engine.gd" id="1_2mc4n"]
+[ext_resource type="Shader" uid="uid://3qx4cag80hca" path="res://engine/engine.gdshader" id="2_h3hk1"]
+[ext_resource type="Texture2D" uid="uid://foq4n7uqia37" path="res://engine/engine-flame.png" id="2_wb3ic"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rkv7k"]
+shader = ExtResource("2_h3hk1")
+shader_parameter/wave_strength = 0.05
+shader_parameter/wave_speed = 3.0
+shader_parameter/wave_frequency = 10.0
+shader_parameter/fume_color = Color(1, 0.8, 0.3, 1)
+shader_parameter/fade_strength = 2.0
+
+[sub_resource type="Gradient" id="Gradient_h3hk1"]
+colors = PackedColorArray(0.768917, 0.615534, 0.251087, 1, 0.83, 0.83, 0.83, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rkv7k"]
+gradient = SubResource("Gradient_h3hk1")
+
+[sub_resource type="Curve" id="Curve_bq62t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_j332g"]
+curve = SubResource("Curve_bq62t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t0qym"]
+lifetime_randomness = 0.18
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 10.301
+initial_velocity_max = 102.15
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -100.0
+linear_accel_max = -2.23517e-06
+scale_curve = SubResource("CurveTexture_j332g")
+color_ramp = SubResource("GradientTexture1D_rkv7k")
+
+[node name="Engine" type="Node2D"]
+script = ExtResource("1_2mc4n")
+
+[node name="FlameNode" type="Node2D" parent="."]
+
+[node name="FlameSprite" type="Sprite2D" parent="FlameNode"]
+material = SubResource("ShaderMaterial_rkv7k")
+position = Vector2(0, 10)
+rotation = 1.5708
+scale = Vector2(0.0553678, 0.0553678)
+texture = ExtResource("2_wb3ic")
+
+[node name="EngineFumes" type="GPUParticles2D" parent="FlameNode"]
+amount = 100
+lifetime = 0.36
+process_material = SubResource("ParticleProcessMaterial_t0qym")

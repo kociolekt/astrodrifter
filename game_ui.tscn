@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvikfpcd27pmc"]
+
+[ext_resource type="Script" uid="uid://gkd7p7ct8123" path="res://health_bar.gd" id="1_ue6oa"]
+[ext_resource type="PackedScene" uid="uid://b6l0d6o65u1bt" path="res://inventory_ui.tscn" id="2_oaw30"]
+[ext_resource type="PackedScene" uid="uid://brbrl06w54qsw" path="res://single_toast.tscn" id="3_3rlp6"]
+[ext_resource type="Script" uid="uid://c41a1niv3x26t" path="res://toast_manager.gd" id="4_obik5"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = 25.0
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 48.0
+value = 100.0
+script = ExtResource("1_ue6oa")
+metadata/_edit_use_anchors_ = true
+
+[node name="InventoryUi" parent="." instance=ExtResource("2_oaw30")]
+visible = false
+offset_left = 25.0
+offset_top = 60.0
+offset_right = -767.0
+offset_bottom = -18.0
+
+[node name="ToastManager" type="VBoxContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("4_obik5")
+single_toast_scene = ExtResource("3_3rlp6")

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://bovseqho6gwi8"]
+
+[ext_resource type="Script" uid="uid://nnacqs2elu1t" path="res://light/light.gd" id="1_bf4ef"]
+[ext_resource type="Texture2D" uid="uid://bgtaepjtcwkl6" path="res://light/light.png" id="1_lx7mg"]
+[ext_resource type="Shader" uid="uid://cat3cwat64wc5" path="res://light/blinking_light.gdshader" id="2_bf4ef"]
+[ext_resource type="Texture2D" uid="uid://bc6txyet2kolf" path="res://light/blink.png" id="3_oqr01"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5mroa"]
+shader = ExtResource("2_bf4ef")
+shader_parameter/blink_period = 3.0
+shader_parameter/blink_offset = 0.0
+shader_parameter/sharpness = 50.0
+shader_parameter/min_brightness = 0.0
+shader_parameter/max_brightness = 1.0
+shader_parameter/tint_color = Vector4(1, 1, 1, 1)
+
+[node name="Light" type="Node2D"]
+script = ExtResource("1_bf4ef")
+
+[node name="Light" type="Sprite2D" parent="."]
+texture = ExtResource("1_lx7mg")
+
+[node name="Blink" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_5mroa")
+texture = ExtResource("3_oqr01")

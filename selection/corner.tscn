@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcbymnox75813"]
+
+[ext_resource type="Texture2D" uid="uid://cuqbub70ybb7j" path="res://drone/selection-corner.png" id="1_0xc75"]
+
+[node name="CornerLeftTop" type="Sprite2D"]
+texture = ExtResource("1_0xc75")

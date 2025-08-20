@@ -1,0 +1,48 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific
+.import/
+export.cfg
+export_presets.cfg
+
+# Mono (C#) specific
+.mono/
+data_*/
+mono_crash.*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor-specific
+*.swp
+*.tmp
+*.bak
+*.old
+
+# Build / Export outputs
+bin/
+build/
+dist/
+*.exe
+*.apk
+*.aab
+*.pck
+*.zip
+*.tar.gz
+
+# Visual Studio / JetBrains Rider (if using C#)
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.suo
+*.tmp
+*.obj
+*.dll
+*.mdb
+*.pdb

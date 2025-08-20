@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://p45fii2863wh"]
+
+[ext_resource type="Script" uid="uid://b2pcdobn7iypo" path="res://inventory_slot_ui.gd" id="1_tpl3w"]
+
+[node name="InventorySlot" type="Control"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 67.0
+script = ExtResource("1_tpl3w")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+offset_right = 40.0
+offset_bottom = 40.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_top = 17.0
+offset_right = 40.0
+offset_bottom = 40.0
+horizontal_alignment = 1
